@@ -1,0 +1,57 @@
+# Environment and Local Configurations
+.env
+.env.local
+.env.*.local
+*.env
+
+# Retain template / example environment file
+!.env.example
+
+# Go Binaries and Build Artifacts
+/bin/
+/dist/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+main
+api
+
+# Test Outputs and Coverage Reports
+*.test
+*.out
+coverage.txt
+coverage.html
+profile.out
+
+# Go Vendor Directory (if used)
+# Uncomment if you do not want to commit vendored dependencies:
+# /vendor/
+
+# Logs and Debugging
+*.log
+logs/
+
+# IDE and Editor Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary Files and Caches
+tmp/
+.cache/

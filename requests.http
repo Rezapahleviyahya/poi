@@ -1,0 +1,88 @@
+### Health Check
+GET http://localhost:8080/health
+
+### 1. Create Point of Interest (Monas Jakarta)
+POST http://localhost:8080/api/v1/pois
+Content-Type: application/json
+
+{
+  "name": "National Monument (Monas)",
+  "category": "Tourism",
+  "description": "Iconic 132m tower in Central Jakarta symbolizing Indonesian independence",
+  "latitude": -6.175392,
+  "longitude": 106.827153,
+  "address": "Gambir, Central Jakarta City, Jakarta",
+  "metadata": {
+    "opening_hours": "08:00 - 16:00",
+    "rating": 4.8,
+    "entry_fee_idr": 15000
+  }
+}
+
+### 2. Create Second Point of Interest (National Museum)
+POST http://localhost:8080/api/v1/pois
+Content-Type: application/json
+
+{
+  "name": "National Museum of Indonesia",
+  "category": "Museum",
+  "description": "Archaeological, historical, ethnological, and geographical museum",
+  "latitude": -6.176402,
+  "longitude": 106.821568,
+  "address": "Jl. Medan Merdeka Barat No.12, Gambir",
+  "metadata": {
+    "rating": 4.7,
+    "guided_tours": true
+  }
+}
+
+### 3. Create Third Point of Interest (Istiqlal Mosque)
+POST http://localhost:8080/api/v1/pois
+Content-Type: application/json
+
+{
+  "name": "Istiqlal Mosque",
+  "category": "Religious",
+  "description": "The largest mosque in Southeast Asia",
+  "latitude": -6.170200,
+  "longitude": 106.831500,
+  "address": "Jl. Taman Wijaya Kusuma, Pasar Baru",
+  "metadata": {
+    "capacity": 120000
+  }
+}
+
+### 4. List All POIs (Paginated)
+GET http://localhost:8080/api/v1/pois?limit=10&offset=0
+
+### 5. Filter POIs by Category
+GET http://localhost:8080/api/v1/pois?category=Museum
+
+### 6. Spatial Nearby Search (Find POIs within 2km of Monas)
+# lat = -6.175392, lng = 106.827153, radius = 2000 meters (2km)
+GET http://localhost:8080/api/v1/pois/nearby?lat=-6.175392&lng=106.827153&radius=2000
+
+### 7. Spatial Bounding Box Search (Map View Window)
+# min_lng, min_lat, max_lng, max_lat
+GET http://localhost:8080/api/v1/pois/bbox?min_lng=106.810000&min_lat=-6.185000&max_lng=106.840000&max_lat=-6.165000
+
+### 8. Export POIs as Standard GeoJSON FeatureCollection
+GET http://localhost:8080/api/v1/pois/geojson
+
+### 9. Get Category Breakdown Statistics
+GET http://localhost:8080/api/v1/pois/stats
+
+### 10. Get POI by ID (Replace with actual UUID returned from POST)
+GET http://localhost:8080/api/v1/pois/YOUR_POI_UUID_HERE
+
+### 11. Update POI
+PUT http://localhost:8080/api/v1/pois/YOUR_POI_UUID_HERE
+Content-Type: application/json
+
+{
+  "name": "National Monument (Monas Jakarta)",
+  "description": "Updated description with new details"
+}
+
+### 12. Delete POI
+DELETE http://localhost:8080/api/v1/pois/YOUR_POI_UUID_HERE
